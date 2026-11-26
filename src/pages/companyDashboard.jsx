@@ -7,7 +7,7 @@ function CompanyDashboard() {
       <form>
         <label>Company Name</label>
         <br />
-        <input type="text" placeholder="Enter company name" />
+        <input type="text" placeholder="Enter the company name" />
 
         <br /><br />
 

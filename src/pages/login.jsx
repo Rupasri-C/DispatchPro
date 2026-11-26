@@ -35,14 +35,14 @@ function Login() {
 
         <label>Email</label>
         <br />
-        <input type="email" required placeholder="Enter email" value={email} 
+        <input type="email" required placeholder="Enter your email" value={email} 
         onChange={(e) => setEmail(e.target.value)}/>
 
         <br /><br />
 
         <label>Password</label>
         <br />
-        <input type="password" required placeholder="Enter password" value={password} 
+        <input type="password" required placeholder="Enter your password" value={password} 
         onChange={(e) => setPassword(e.target.value)}/>
 
         <br /><br />
