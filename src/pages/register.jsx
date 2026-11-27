@@ -12,7 +12,7 @@ function Register() {
 
     function onSubmit1(data) {
         console.log(data);
-        alert("Registration Successful");
+        alert("Registration Successful!");
         navigate("/");
     }
 
