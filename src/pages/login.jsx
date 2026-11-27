@@ -1,56 +1,82 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [role, setRole] = useState("Vehicle Owner");
 
-  const navigate = useNavigate();
+    const location = useLocation();
 
-  function handleLogin(e) {
-    e.preventDefault();
+    const [Logindata, setFormdata] = useState({
+        role: "",
+        email: "",
+        password: ""
+    });
 
-    if (role === "Company") {
-      navigate("/company-dashboard");
-    } else {
-      navigate("/owner-dashboard");
+    const navigate = useNavigate();
+
+    function handlechange(e) {
+        setFormdata({
+            ...Logindata,
+            [e.target.name]: e.target.value
+        });
     }
-  }
 
-  return (
-    <div>
-      <h1>DispatchPro</h1>
-      <h2>Login</h2>
+    const handleSubmit = (e) => {
+        e.preventDefault();
 
-      <form onSubmit={handleLogin}>
-        <label>Login As</label>
-        <br />
-        <select value={role} onChange={(e) => setRole(e.target.value)}>
-          <option>Vehicle Owner</option>
-          <option>Company</option>
-        </select>
+        const registerdata = location.state;
 
-        <br /><br />
+        console.log("Register data", registerdata);
+        console.log("Login data", Logindata);
 
-        <label>Email</label>
-        <br />
-        <input type="email" required placeholder="Enter your email" value={email} 
-        onChange={(e) => setEmail(e.target.value)}/>
+        if (registerdata && Logindata.email === registerdata.email && Logindata.password === registerdata.password &&
+            Logindata.role === registerdata.role) {
+              if (Logindata.role === "Company") {
+                  navigate("/company-dashboard", {
+                    state: registerdata
+                });
+              } else if (Logindata.role === "Vehicle Owner") {
+                  navigate("/owner-dashboard", {
+                    state: registerdata
+                });
+              }
+        } else {
+            alert("Invalid credentials");
+        }
+    };
 
-        <br /><br />
 
-        <label>Password</label>
-        <br />
-        <input type="password" required placeholder="Enter your password" value={password} 
-        onChange={(e) => setPassword(e.target.value)}/>
+    return (
+        <div className="min-h-screen flex flex-col items-center justify-center bg-blue-100">
 
-        <br /><br />
+            <h2 className="text-blue-500 text-4xl font-bold mb-8 mt-4 underline">
+                Login</h2>
 
-        <button type="submit">Login</button>
-      </form>
-    </div>
-  );
+            <form onSubmit={handleSubmit}  className="flex flex-col gap-3 w-80 bg-white p-6 rounded-xl shadow-lg">
+                <label className="font-bold text-xl">Login As</label>
+                <select name="role" value={Logindata.role} onChange={handlechange}
+                    required className="w-full border border-gray-400 rounded-md p-3 outline-none focus:border-blue-500 text-gray-500">                
+                    <option value="">Select Role</option>
+                    <option value="Vehicle Owner">Vehicle Owner</option>
+                    <option value="Company">Company</option>
+                </select>
+
+                <label className="font-bold text-xl">Email</label>
+                <input  type="email" required placeholder="Enter your email" name="email" value={Logindata.email}
+                    onChange={handlechange} className="w-full border border-gray-400 rounded-md p-3 outline-none focus:border-blue-500 
+                    placeholder-pink-500"/>
+
+
+                <label className="font-bold text-xl">Password</label>
+                <input type="password" required placeholder="Enter your password" name="password"  value={Logindata.password}
+                    onChange={handlechange}  className="w-full border border-gray-400 rounded-md p-3 outline-none focus:border-blue-500 
+                    placeholder-pink-500"/>
+
+
+                <button  type="submit"  className="bg-teal-600 text-white p-3 rounded-md hover:bg-teal-700 font-bold mt-3">
+                    Login</button>
+            </form>
+        </div>
+    );
 }
 
 export default Login;

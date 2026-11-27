@@ -10,12 +10,14 @@ import SearchVehicle from "./pages/searchVehicle";
 import BookingRequests from "./pages/bookingRequests";
 import MyBookings from "./pages/myBookings";
 import Profile from "./pages/profile";
+import AdminLayout from "./pages/Admin/adminLayout";
+import AdminDashboard from "./pages/Admin/dashboard";
+import AdminUserdetails from "./pages/Admin/userdetails.jsx";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />}/>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/owner-dashboard" element={<OwnerDashboard />} />
@@ -25,6 +27,11 @@ function App() {
         <Route path="/booking-requests" element={<BookingRequests />} />
         <Route path="/my-bookings" element={<MyBookings />} />
         <Route path="/profile" element={<Profile />} />   
+        <Route path="/admin" element={<AdminLayout/>}>
+          <Route index element={<AdminDashboard />} />
+          <Route path="dashboard" element={<AdminDashboard/>}/>
+          <Route path="userdetails" element={<AdminUserdetails/>}/>
+        </Route>
       </Routes>
     </BrowserRouter>
   );
