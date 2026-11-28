@@ -28,7 +28,7 @@ function Login() {
         console.log("Register data", registerdata);
         console.log("Login data", Logindata);
 
-        if (registerdata && Logindata.email === registerdata.email && Logindata.password === registerdata.password &&
+        if (Logindata.email === registerdata.email && Logindata.password === registerdata.password &&
             Logindata.role === registerdata.role) {
               if (Logindata.role === "Company") {
                   navigate("/company-dashboard", {
@@ -67,7 +67,7 @@ function Login() {
 
 
                 <label className="font-bold text-xl">Password</label>
-                <input type="password" required placeholder="Enter your password" name="password"  value={Logindata.password}
+                <input type="password" required placeholder="Enter your Password" name="password"  value={Logindata.password}
                     onChange={handlechange}  className="w-full border border-gray-400 rounded-md p-3 outline-none focus:border-blue-500 
                     placeholder-pink-500"/>
 
