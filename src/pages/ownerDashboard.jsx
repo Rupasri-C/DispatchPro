@@ -12,7 +12,7 @@ function OwnerDashboard() {
 
             <div className="container mx-auto bg-blue-500 px-4 py-6 text-white rounded-xl shadow-lg text-center">
                 <h1 className="text-2xl font-bold">Vehicle Owner Dashboard</h1>
-                <p className="mt-4 text-xl">Welcome, {ownerdata?.name}!</p>
+                <p className="mt-4 text-xl"> Welcome! , {ownerdata?.name}!</p>
 
                 <h2 className="text-xl font-medium mt-4">Manage Your Vehicles</h2>
             </div>
