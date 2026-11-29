@@ -31,11 +31,11 @@ function Login() {
         if (Logindata.email === registerdata.email && Logindata.password === registerdata.password &&
             Logindata.role === registerdata.role) {
               if (Logindata.role === "Company") {
-                  navigate("/company-dashboard", {
+                  navigate("/companyDashboard", {
                     state: registerdata
                 });
               } else if (Logindata.role === "Vehicle Owner") {
-                  navigate("/owner-dashboard", {
+                  navigate("/ownerDashboard", {
                     state: registerdata
                 });
               }

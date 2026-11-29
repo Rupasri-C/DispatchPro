@@ -18,12 +18,12 @@ function OwnerDashboard() {
             </div>
 
             <div className="flex flex-col gap-5 w-80 mt-8">
-                <button onClick={() => navigate("/add-vehicle", {
+                <button onClick={() => navigate("/addVehicle", {
                         state: ownerdata})}
                     className="bg-teal-600 text-white p-4 rounded-lg font-bold text-lg hover:bg-teal-700 shadow-md">
                     Add Vehicle</button>
 
-                <button onClick={() => navigate("/booking-requests", {
+                <button onClick={() => navigate("/bookingRequests", {
                         state: ownerdata})}
                     className="bg-teal-600 text-white p-4 rounded-lg font-bold text-lg hover:bg-teal-700 shadow-md">
                     Booking Requests</button>
