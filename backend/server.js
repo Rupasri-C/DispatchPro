@@ -25,5 +25,5 @@ connectDB();
 
 app.listen(5001, () => {
     console.log("Server is running on 5001");
-    console.log("Success!");
+    console.log("Success!!");
 });
