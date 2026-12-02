@@ -23,6 +23,9 @@ function OwnerDashboard() {
                     className="bg-teal-600 text-white p-4 rounded-lg font-bold text-lg hover:bg-teal-700 shadow-md">
                     Add Vehicle</button>
 
+            <button  onClick={() => navigate("/myVehicles")}
+            className="bg-blue-600 text-white p-3 rounded-md"> My Vehicles</button>
+
                 <button onClick={() => navigate("/bookingRequests", {
                         state: ownerdata})}
                     className="bg-teal-600 text-white p-4 rounded-lg font-bold text-lg hover:bg-teal-700 shadow-md">

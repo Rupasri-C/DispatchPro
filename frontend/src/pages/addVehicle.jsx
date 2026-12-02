@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import API from "../components/api";
 
 function AddVehicle() {
 
@@ -22,17 +23,25 @@ function AddVehicle() {
             [e.target.name]: e.target.value
         });
     }
+async function handlesubmit(e) {
+    e.preventDefault();
 
-    function handlesubmit(e) {
-        e.preventDefault();
+    try {
+        const response = await API.post("/api/vehicle/add", vehicledata);
 
-        alert("Vehicle Added Successfully!");
+        if (response.data.success === true) {
+            alert("Vehicle Added Successfully!");
 
-        navigate("/ownerDashboard", {
-            state: ownerdata
-        });
+            navigate("/ownerDashboard", {
+                state: ownerdata
+            });
+        }
+
+    } catch (error) {
+        console.log(error.response?.data || error.message);
+        alert("Vehicle addition failed");
     }
-
+}
     return (
         <div className="min-h-screen bg-gray-100 flex justify-center items-center p-5">
 

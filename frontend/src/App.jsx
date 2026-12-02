@@ -9,6 +9,7 @@ import AddVehicle from "./pages/addVehicle";
 import SearchVehicle from "./pages/searchVehicle";
 import BookingRequests from "./pages/bookingRequests";
 import MyBookings from "./pages/myBookings";
+import MyVehicles from "./pages/myVehicles";
 import Profile from "./pages/profile";
 import AdminLayout from "./pages/Admin/adminLayout";
 import AdminDashboard from "./pages/Admin/dashboard";
@@ -23,6 +24,7 @@ function App() {
         <Route path="/ownerDashboard" element={<OwnerDashboard />} />
         <Route path="/companyDashboard" element={<CompanyDashboard />} />
         <Route path="/addVehicle" element={<AddVehicle />} />
+        <Route path="/myVehicles" element={<MyVehicles />} />
         <Route path="/searchVehicle" element={<SearchVehicle />} />
         <Route path="/bookingRequests" element={<BookingRequests />} />
         <Route path="/myBookings" element={<MyBookings />} />
