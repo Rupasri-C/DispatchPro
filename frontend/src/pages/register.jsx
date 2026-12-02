@@ -53,9 +53,8 @@ function Register() {
                 <label className="font-bold text-2xl">Role</label>
                 <select className="w-full border border-gray-400 rounded-md p-3 outline-none focus:border-blue-500 text-gray-500"
                 {...register("role")}>
-                    <option value="">Select Role</option>
-                    <option value="Vehicle Owner">Vehicle Owner</option>
-                    <option value="Company">Company</option>
+                <option value="owner">Vehicle Owner</option>
+                    <option value="company">Company</option>
                 </select>
                 <p className="text-red-500 text-sm">{errors.role?.message}</p>
                

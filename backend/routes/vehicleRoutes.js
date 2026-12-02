@@ -1,10 +1,14 @@
 const express = require("express");
 const router = express.Router();
 
-const { addVehicle, getVehicles } = require("../controller/vehiclecontroller");
+const authmiddleware = require("../middleware/authmiddleware");
+const authorizedrole = require("../middleware/rolemiddleware");
 
-router.post("/add", addVehicle);
+const {
+    addVehicle, getVehicles} = require("../controller/vehicleController");
 
-router.get("/get", getVehicles);
+router.post( "/add",authmiddleware, authorizedrole("owner"), addVehicle);
+
+router.get("/get",authmiddleware,getVehicles);
 
 module.exports = router;

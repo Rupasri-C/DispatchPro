@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import API from "../components/api";
 
 function Login() {
 
     const location = useLocation();
 
-    const [Logindata, setFormdata] = useState({
+    const [Logindata, setLogindata] = useState({
         email: "",
         password: ""
     });
@@ -13,35 +14,40 @@ function Login() {
     const navigate = useNavigate();
 
     function handlechange(e) {
-        setFormdata({
+        setLogindata({
             ...Logindata,
             [e.target.name]: e.target.value
         });
     }
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
+   const handleSubmit = async (e) => {
+    e.preventDefault();
 
-        const registerdata = location.state;
+    try {
+        const response = await API.post("/api/user/login", Logindata);
 
-        console.log("Register data", registerdata);
-        console.log("Login data", Logindata);
+        if (response.data.success === true) {
 
-        if (Logindata.email === registerdata.email && Logindata.password === registerdata.password &&
-            Logindata.role === registerdata.role) {
-              if (Logindata.role === "Company") {
-                  navigate("/companyDashboard", {
-                    state: registerdata
+            localStorage.setItem("token", response.data.token);
+            const user = response.data.user;
+            alert("Login success");
+            if (user.role === "company") {
+                navigate("/companyDashboard", {
+                    state: user
                 });
-              } else if (Logindata.role === "Vehicle Owner") {
-                  navigate("/ownerDashboard", {
-                    state: registerdata
+            }
+            else if (user.role === "owner") {
+                navigate("/ownerDashboard", {
+                    state: user
                 });
-              }
-        } else {
-            alert("Invalid credentials");
+            }
         }
-    };
+
+    } catch (error) {
+        console.log(error.response?.data || error.message);
+        alert("Invalid credentials");
+    }
+};
 
 
     return (
