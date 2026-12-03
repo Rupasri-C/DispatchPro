@@ -23,32 +23,62 @@ function Login() {
    const handleSubmit = async (e) => {
     e.preventDefault();
 
+    console.log("1. Login button clicked");
+
     try {
-        const response = await API.post("/api/user/login", Logindata);
+        const response = await API.post("/api/auth/login", Logindata);
+
+        console.log("2. Backend response:", response.data);
 
         if (response.data.success === true) {
 
             localStorage.setItem("token", response.data.token);
+
             const user = response.data.user;
+
+            console.log("3. User details:", user);
+            console.log("4. User role:", user.role);
+
+            const role = user.role.trim().toLowerCase();
+
             alert("Login success");
-            if (user.role === "company") {
-                navigate("/companyDashboard", {
-                    state: user
-                });
+
+            if (role === "admin") {
+
+                navigate("/admin/dashboard");
+
             }
-            else if (user.role === "owner") {
+            else if (role === "owner") {
+
                 navigate("/ownerDashboard", {
                     state: user
                 });
+
+            }
+            else if (role === "company") {
+
+                navigate("/companyDashboard", {
+                    state: user
+                });
+
+            }
+            else {
+
+                console.log("Role not matching:", user.role);
+
             }
         }
 
-    } catch (error) {
+    }
+    catch (error) {
+
+        console.log("Login error:", error);
         console.log(error.response?.data || error.message);
-        alert("Invalid credentials!!");
+
+        alert("Login failed");
+
     }
 };
-
 
     return (
         <div className="min-h-screen flex flex-col items-center justify-center bg-blue-100">
@@ -57,13 +87,6 @@ function Login() {
                 Login</h2>
 
             <form onSubmit={handleSubmit}  className="flex flex-col gap-3 w-80 bg-white p-6 rounded-xl shadow-lg">
-                <label className="font-bold text-xl">Login As</label>
-                <select name="role" value={Logindata.role} onChange={handlechange}
-                    required className="w-full border border-gray-400 rounded-md p-3 outline-none focus:border-blue-500 text-gray-500">                
-                    <option value="">Select Role</option>
-                    <option value="Vehicle Owner">Vehicle Owner</option>
-                    <option value="Company">Company</option>
-                </select>
 
                 <label className="font-bold text-xl">Email</label>
                 <input  type="email" required placeholder="Enter your email" name="email" value={Logindata.email}
