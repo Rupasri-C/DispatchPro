@@ -1,64 +1,51 @@
 const User = require("../models/user")
 const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
+
 const registerUser = async(req,res)=>{
     try{
-        const { name, email, password, role}=req.body
+        const { name, email, password, role } = req.body;
 
-        // if(!name || !email || !password || !age){
-        //     return res.status(400).json({
-        //     success: false,
-        //     message: "Please enter all fields"
-        //     })
-        // }
+        const existingUser = await User.findOne({email});
 
-        const extinguisher =await User.findOne({email})
-        console.log(extinguisher)
-        if(extinguisher){
+        console.log(existingUser);
+
+        if(existingUser){
             return res.status(409).json({
                 success: false,
-                message: "User already exists",
-                data : email
-            })
-
+                message: "User already exists"
+            });
         }
-        const hashedpassword=await bcrypt.hash(password,10)
-        const data= new User({
+
+        const hashedpassword = await bcrypt.hash(password,10);
+
+        const data = new User({
             name,
             email,
-            password : hashedpassword,
+            password: hashedpassword,
             role
-        })
+        });
 
-        await data.save()
-        res.status(200).json({
+        await data.save();
+
+        return res.status(201).json({
             success: true,
             message: "Data stored successfully",
             data: data
-        })
-    }catch(error){
-
-    console.log("Registration Error:", error);
-
-    if(error.name === "ValidationError"){
-        return res.status(400).json({
-            success: false,
-            message: "Validation Error",
-            data: error.message
         });
-    }
 
-    if(error.code === 11000){
-        return res.status(409).json({
-            success: false,
-            message: "Email already exists"
-        });
-    }
+    }catch(error) {
+    console.log("BACKEND ERROR:", error.stack);
 
-    next(error);
+    return res.status(500).json({
+        success: false,
+        message: error.message,
+        stack: error.stack
+    });
 }
-}
-const loginUser = async(req,res)=>{
+};
+
+const loginUser = async(req,res,next)=>{
     try{
         const { email,password}=req.body;
         const user = await User.findOne({ email});

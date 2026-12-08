@@ -1,4 +1,4 @@
-const errormiddleware=(err,res,req,next)=>
+const errormiddleware=(err,req,res,next)=>
 {
     const statuscode=err.statusCode||500;
 
