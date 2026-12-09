@@ -17,7 +17,7 @@ const app = express();
 
 const allowedOrigins = [
     "http://localhost:5173",
-    "https://dispatch-pro-mqma-ebon.vercel.app"
+    "https://dispatch-pro-onr3.vercel.app"
 ];
 
 const corsOptions = {
