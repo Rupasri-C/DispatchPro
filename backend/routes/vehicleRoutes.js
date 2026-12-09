@@ -5,7 +5,7 @@ const authmiddleware = require("../middleware/authmiddleware");
 const authorizedrole = require("../middleware/rolemiddleware");
 
 const {
-    addVehicle, getVehicles} = require("../controller/vehicleController");
+    addVehicle, getVehicles} = require("../controller/vehiclecontroller");
 
 router.post( "/add",authmiddleware, authorizedrole("owner"), addVehicle);
 
