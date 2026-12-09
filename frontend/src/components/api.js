@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-    baseURL: "http://localhost:5001"
+    baseURL: "https://dispatch-pro-ym8j.vercel.app"
 });
 
 API.interceptors.request.use((config) => {
