@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route}  from "react-router-dom";
 
-import Home from "./pages/home";
 import Login from "./pages/login";
 import Register from "./pages/register";
 import OwnerDashboard from "./pages/ownerDashboard";
@@ -11,7 +10,7 @@ import BookingRequests from "./pages/bookingRequests";
 import MyBookings from "./pages/myBookings";
 import MyVehicles from "./pages/myVehicles";
 import Profile from "./pages/profile";
-import AdminLayout from "./pages/Admin/adminLayout";
+import AdminLayout from "./pages/Admin/adminlayout";
 import AdminDashboard from "./pages/Admin/dashboard";
 import AdminUserdetails from "./pages/Admin/userdetails.jsx";
 
@@ -29,7 +28,7 @@ function App() {
         <Route path="/bookingRequests" element={<BookingRequests />} />
         <Route path="/myBookings" element={<MyBookings />} />
         <Route path="/profile" element={<Profile />} />   
-        <Route path="/admin" element={<AdminLayout/>}>
+        <Route path="/Admin" element={<AdminLayout/>}>
           <Route index element={<AdminDashboard />} />
           <Route path="dashboard" element={<AdminDashboard/>}/>
           <Route path="userdetails" element={<AdminUserdetails/>}/>
