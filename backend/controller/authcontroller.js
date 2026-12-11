@@ -30,7 +30,7 @@ const registerUser = async(req,res)=>{
 
         return res.status(201).json({
             success: true,
-            message: "Data stored successfully",
+            message: "Data stored successfully!!",
             data: data
         });
 

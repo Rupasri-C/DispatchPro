@@ -30,7 +30,7 @@ async function handlesubmit(e) {
         const response = await API.post("/api/vehicle/add", vehicledata);
 
         if (response.data.success === true) {
-            alert("Vehicle Added Successfully!");
+            alert("Vehicle Added Successfully!!");
 
             navigate("/ownerDashboard", {
                 state: ownerdata
